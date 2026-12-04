@@ -42,6 +42,7 @@ def find_httpx_client(provider: Any) -> httpx.AsyncClient | None:
     for candidate in (
         client,
         getattr(client, "_client", None),
+        getattr(provider, "_http_client", None),
         getattr(api, "_async_httpx_client", None),
         getattr(api, "_httpx_client", None),
     ):
@@ -84,10 +85,11 @@ def call_site() -> str:
 
 
 def is_main_call(trace: Trace | None, kwargs: dict[str, Any]) -> bool:
-    """主 Agent 的调用带着本轮请求的 session_id 与同一个 func_tool 对象。
+    """主 Agent 的调用带着本轮请求的 session_id，工具来自本轮请求的工具集。
 
-    4.29 的 runner 在独立任务里调用 provider，调用栈上看不到 runner，不能靠栈判断；
-    llm_generate 等旁路调用不传 session_id。
+    4.29 起 runner 在独立任务里调用 provider，调用栈上看不到 runner，不能靠栈判断；
+    llm_generate 等旁路调用不传 session_id。4.30 的 skills_like 模式不再改写
+    req.func_tool，而是传入另建的精简工具集，所以同一对象之外再按工具名判断。
     """
 
     if trace is None or trace.status != "open" or not trace.session_id:
@@ -96,7 +98,12 @@ def is_main_call(trace: Trace | None, kwargs: dict[str, Any]) -> bool:
         return False
     func_tool = kwargs.get("func_tool")
     req = trace.req_ref
-    return func_tool is None or req is None or func_tool is getattr(req, "func_tool", None)
+    own = getattr(req, "func_tool", None)
+    if func_tool is None or req is None or func_tool is own:
+        return True
+    names = {str(getattr(t, "name", "")) for t in getattr(func_tool, "tools", None) or []}
+    own_names = {str(getattr(t, "name", "")) for t in getattr(own, "tools", None) or []}
+    return bool(names) and names <= own_names
 
 
 def is_deepseek(provider: Any, model: str) -> bool:
