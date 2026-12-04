@@ -32,7 +32,7 @@ DeepSeek、OpenAI、Anthropic 等模型只缓存“从开头开始完全相同�
 
 ## 快速开始
 
-运行要求：AstrBot 4.29.0 及以上（需要插件可视化视图）。没有额外的 Python 依赖。
+运行要求：AstrBot 4.29.0 及以上（需要插件可视化视图），已适配 4.30 的新 Agent 运行时。没有额外的 Python 依赖。
 
 1. 把 `astrbot_plugin_prompt_order` 目录放到 AstrBot 的 `data/plugins/` 下，在 WebUI 插件页重载插件。
 2. 插件默认处于**试运行**：只追踪、只统计，不改写任何请求。建议让 bot 正常回复一些消息，积累统计数据后再关掉试运行进行排序。

@@ -1,5 +1,14 @@
 # 更新记录
 
+## [0.2.4] - 2026-12-04
+
+- 适配 AstrBot 4.30：
+  - 内置提示词改从 `astr_agent_runtime.main_agent` 读取（4.30 删除了 `astr_main_agent` 与 `astr_main_agent_resources`，旧版本照常从原位置读取）。新增识别 4.30 用标签包起来的块：人格 `<persona_instructions>`、技能 `<skills_instructions>`、执行环境 `<execution_environment>`、子代理 `<subagent_instructions>`、工作区附加提示 `[Workspace Extra Prompt]`。标签内部的标记不再单独切开，避免排序时拆散标签。
+  - 4.30 去掉了默认工具调用提示，`AstrBot/tool_call` 不再出现；skills_like 模式下的提示是 `AstrBot/tool_call_skills`。沙箱说明并入“执行环境”块（`AstrBot/execution_env`），布局里原来的 `AstrBot/sandbox`、`AstrBot/computer_use` 在 4.30 上不会再匹配，建议在排序页检查一遍未排片段。
+  - 修复：skills_like 模式下检查器把主对话记成旁路调用。4.30 不再改写 `req.func_tool`，而是传入另建的精简工具集，现在按工具名判断。
+  - 数据目录改用 `astrbot.api.util.get_astrbot_plugin_data_path`（旧版本回退到原接口），路径不变。
+  - `metadata.yaml` 声明 `views`（页面标题“提示词编排”）与市场分类 `ai_context`；配置里“历史压缩”“调用检查器”两组默认收起（4.30 起生效）。
+
 ## [0.2.3] - 2026-11-23
 
 - 修复：在同一个区里向下拖动片段时落点少算一位，往下拖一格会弹回原位、拖得更远会少移一格（SYSTEM、TAIL、TOOLS 区都受影响）。上下移动按钮和 Alt+↑/↓ 不受影响。之前用拖动排过的布局建议检查一遍顺序后重新保存。

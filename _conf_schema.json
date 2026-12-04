@@ -55,6 +55,7 @@
   },
   "compact": {
     "type": "object",
+    "collapsed": true,
     "description": "历史压缩",
     "hint": "压缩对话历史里的提醒块和工具结果（联网搜索、知识库等），减少每次请求反复发送的长文本。改写会随本轮一起写回对话历史，每段内容只压缩一次。",
     "items": {
@@ -129,6 +130,7 @@
   },
   "inspector": {
     "type": "object",
+    "collapsed": true,
     "description": "调用检查器",
     "items": {
       "enabled": {

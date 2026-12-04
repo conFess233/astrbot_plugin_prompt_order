@@ -8,7 +8,11 @@ from astrbot.api import AstrBotConfig, logger
 from astrbot.api.event import AstrMessageEvent, filter
 from astrbot.api.provider import ProviderRequest
 from astrbot.api.star import Context, Star
-from astrbot.core.utils.astrbot_path import get_astrbot_data_path
+
+try:  # 4.30 起公开在 astrbot.api.util
+    from astrbot.api.util import get_astrbot_plugin_data_path
+except ImportError:
+    from astrbot.core.utils.astrbot_path import get_astrbot_plugin_data_path
 
 from .services import settings as settings_service
 from .services.history import HistoryService
@@ -31,7 +35,7 @@ class PromptOrderPlugin(Star):
         super().__init__(context)
         self.config = config
         self.settings = settings_service.load(config)
-        data_dir = Path(get_astrbot_data_path()) / "plugin_data" / PLUGIN_NAME
+        data_dir = Path(get_astrbot_plugin_data_path()) / PLUGIN_NAME
         data_dir.mkdir(parents=True, exist_ok=True)
         self._own_module = type(self).__module__.rsplit(".", 1)[0]
         self.order = OrderService(data_dir, self.settings, own_module=self._own_module)
