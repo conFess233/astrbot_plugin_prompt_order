@@ -6,9 +6,14 @@ version: 0.2.4
 author: confess233
 repo: https://github.com/conFess233/astrbot_plugin_prompt_order
 astrbot_version: ">=4.29.0"
-category: ai_context
+category: utility
 views:
   - name: order
     target: plugin_page
     title: 提示词编排
     description: 排序布局、调用检查器、历史压缩与插件配置
+tags:
+  - 缓存命中
+  - 历史压缩
+  - 监控
+  - 提示词
